@@ -1,5 +1,5 @@
 model = "gpt-5.5"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "high"
 personality = "pragmatic"
 # service_tier = "fast"
 model_context_window= 1000000
@@ -61,6 +61,15 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/aclapinpepin/code/rust/redis-tester"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/code/folk/infra"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/code/rust/sider"]
+trust_level = "trusted"
+
+[projects."/Volumes/micro/ROMs"]
 trust_level = "trusted"
 
 [tui.keymap.editor]

@@ -14,6 +14,8 @@ after-startup-command = []
 # Start AeroSpace at login
 start-at-login = true
 
+auto-reload-config = true
+
 # Normalizations. See: https://nikitabobko.github.io/AeroSpace/guide#normalization
 enable-normalization-flatten-containers = true
 enable-normalization-opposite-orientation-for-nested-containers = true
@@ -41,6 +43,54 @@ key-mapping.preset = 'qwerty'
 # See https://nikitabobko.github.io/AeroSpace/commands#move-mouse
 on-focused-monitor-changed = ['move-mouse monitor-lazy-center']
 on-focus-changed = ['move-mouse window-lazy-center']
+
+# See: https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
+on-window-detected = [
+    { if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = 'move-node-to-workspace T' },
+    { if = 'test %{app-bundle-id} = com.openai.chat', run = 'move-node-to-workspace Z' },
+    { if = 'test %{app-bundle-id} = com.spotify.client', run = 'move-node-to-workspace M' },
+    { if = 'test %{app-bundle-id} = com.operasoftware.Opera', run = 'move-node-to-workspace V' },
+    { if = 'test %{app-bundle-id} = notion.id', run = 'move-node-to-workspace N' },
+    { if = 'test %{app-bundle-id} = md.obsidian', run = 'move-node-to-workspace N' },
+    { if = 'test %{app-bundle-id} = com.apple.clock', run = 'move-node-to-workspace 7' },
+    { if = 'test %{app-bundle-id} = com.1password.1password', run = 'move-node-to-workspace 4' },
+    { if = 'test %{app-bundle-id} = ch.protonvpn.mac', run = 'move-node-to-workspace 5' },
+    { if = 'test %{app-bundle-id} = com.tinyspeck.slackmacgap', run = 'move-node-to-workspace 3' },
+    { if = 'test %{app-bundle-id} = com.electron.dockerdesktop', run = 'move-node-to-workspace 8' },
+    { if = 'test %{app-bundle-id} = com.libretro.dist.RetroArch', run = ['move-node-to-workspace Y', 'layout floating'] },
+    # { if = 'test %{app-bundle-id} = com.tonapps.tonkeeperpro', run = 'move-node-to-workspace C' },
+    # Chat apps
+    { if = 'test %{app-bundle-id} = org.whispersystems.signal-desktop', check-further-callbacks = true, run = 'move-node-to-workspace S' },
+    { if = 'test %{app-bundle-id} = com.hnc.Discord', check-further-callbacks = true, run = 'move-node-to-workspace S' },
+    { if = 'test %{app-bundle-id} = ru.keepcoder.Telegram', check-further-callbacks = true, run = 'move-node-to-workspace S' },
+    { if = 'test %{app-bundle-id} = net.whatsapp.WhatsApp', check-further-callbacks = true, run = 'move-node-to-workspace S' },
+    { if = 'test %{workspace} = S', run = 'layout h_accordion' },
+    # Brave Browser
+    # { if = 'test %{app-bundle-id} = com.brave.Browser && test %{window-title} ~= Picture in Picture', run = 'layout floating', check-further-callbacks = true },
+    { if = 'test %{app-bundle-id} = com.brave.Browser', check-further-callbacks = true, run = 'move-node-to-workspace B' },
+    { if = 'test %{workspace} = B', run = 'layout h_accordion' },
+    # Finder
+    { if = 'test %{app-bundle-id} = com.apple.finder', run = ['move-node-to-workspace O', 'layout floating', 'fullscreen'] },
+    # Guitar Rig
+    { if = 'test %{app-bundle-id} = com.arobas-music.guitarpro8', check-further-callbacks = true, run = ['move-node-to-workspace G'] },
+    { if = 'test %{app-bundle-id} = com.sinco.CubeSuite', check-further-callbacks = true, run = ['move-node-to-workspace G'] },
+    { if = 'test %{app-bundle-id} = com.apple.Preview && test %{window-title} ~= mode_caged_charts', check-further-callbacks = true, run = ['move-node-to-workspace G'] },
+    { if = 'test %{workspace} = G', run = ['layout floating'] },
+    # VMs
+    { if = 'test %{app-bundle-id} = com.utmapp.UTM', check-further-callbacks = true, run = 'move-node-to-workspace R' },
+    { if = 'test %{app-bundle-id} = com.utmapp.UTM', run = 'layout floating' },
+    # Books
+    { if = 'test %{app-bundle-id} = com.apple.iBooksX', check-further-callbacks = true, run = 'move-node-to-workspace 1' },
+    { if = 'test %{app-bundle-id} = com.apple.iBooksX', run = ['layout floating', 'fullscreen'] },
+    # DBs
+    { if = 'test %{app-bundle-id} = org.RedisLabs.RedisInsight-V2', check-further-callbacks = true, run = 'move-node-to-workspace 9' },
+    { if = 'test %{app-bundle-id} = org.jkiss.dbeaver.core.product', check-further-callbacks = true, run = 'move-node-to-workspace 9' },
+    { if = 'test %{workspace} = 9', run = 'layout h_accordion' },
+    # APIs Tools
+    { if = 'test %{app-bundle-id} = com.postmanlabs.mac', check-further-callbacks = true, run = 'move-node-to-workspace 6' },
+    { if = 'test %{app-bundle-id} = com.usebruno.app', check-further-callbacks = true, run = 'move-node-to-workspace 6' },
+    { if = 'test %{workspace} = 6', run = 'layout h_accordion' },
+]
 
 # Keep the workspaces this config actively uses available even when empty.
 persistent-workspaces = [
@@ -190,180 +240,3 @@ alt-shift-l = ['join-with right', 'mode main']
 T = 'secondary'
 G = 'secondary'
 P = 'secondary'
-
-[[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
-run = 'move-node-to-workspace T'
-
-[[on-window-detected]]
-if.app-id = 'com.openai.chat'
-run = "move-node-to-workspace Z"
-
-[[on-window-detected]]
-if.app-id = 'com.spotify.client'
-run  = "move-node-to-workspace M"
-
-[[on-window-detected]]
-if.app-id = 'com.operasoftware.Opera'
-run = "move-node-to-workspace V"
-
-[[on-window-detected]]
-if.app-id = 'notion.id'
-run = "move-node-to-workspace N"
-
-[[on-window-detected]]
-if.app-id = 'md.obsidian'
-run = "move-node-to-workspace N"
-
-[[on-window-detected]]
-if.app-id = 'com.apple.clock'
-run = "move-node-to-workspace 7"
-
-[[on-window-detected]]
-if.app-id = 'com.1password.1password'
-run = "move-node-to-workspace 4"
-
-[[on-window-detected]]
-if.app-id = 'ch.protonvpn.mac'
-run = "move-node-to-workspace 5"
-
-[[on-window-detected]]
-if.app-id = 'com.tinyspeck.slackmacgap'
-run = "move-node-to-workspace 3"
-
-[[on-window-detected]]
-if.app-id = 'com.electron.dockerdesktop'
-run = "move-node-to-workspace 8"
-
-[[on-window-detected]]
-if.app-id = 'com.libretro.dist.RetroArch'
-run = ["move-node-to-workspace Y", "layout floating"]
-
-# [[on-window-detected]]
-# if.app-id = 'com.tonapps.tonkeeperpro'
-# run = "move-node-to-workspace C"
-
-### Chat apps ###
-[[on-window-detected]]
-if.app-id = 'org.whispersystems.signal-desktop'
-check-further-callbacks = true
-run = "move-node-to-workspace S"
-
-[[on-window-detected]]
-if.app-id = 'com.hnc.Discord'
-check-further-callbacks = true
-run = "move-node-to-workspace S"
-
-[[on-window-detected]]
-if.app-id = 'ru.keepcoder.Telegram'
-check-further-callbacks = true
-run = "move-node-to-workspace S"
-
-[[on-window-detected]]
-if.app-id = 'net.whatsapp.WhatsApp'
-check-further-callbacks = true
-run = "move-node-to-workspace S"
-
-[[on-window-detected]]
-if.workspace = "S"
-run = "layout h_accordion"
-### ###
-
-### Brave Browser ###
-# [[on-window-detected]]
-# if.app-id = 'com.brave.Browser'
-# if.window-title-regex-substring = 'Picture in Picture'
-# run = 'layout floating'
-# check-further-callbacks = true
-
-[[on-window-detected]]
-if.app-id = 'com.brave.Browser'
-check-further-callbacks = true
-run = "move-node-to-workspace B"
-
-[[on-window-detected]]
-if.workspace = "B"
-run = "layout h_accordion"
-### ###
-
-### Finder ###
-[[on-window-detected]]
-if.app-id = 'com.apple.finder'
-run = ["move-node-to-workspace O", "layout floating", "fullscreen"]
-### ###
-
-### Guitar Rig ###
-[[on-window-detected]]
-if.app-id = "com.arobas-music.guitarpro8"
-check-further-callbacks = true
-run = ["move-node-to-workspace G"]
-
-[[on-window-detected]]
-if.app-id = "com.sinco.CubeSuite"
-check-further-callbacks = true
-run = ["move-node-to-workspace G"]
-
-[[on-window-detected]]
-if.app-id = "com.apple.Preview"
-if.window-title-regex-substring = "mode_caged_charts"
-check-further-callbacks = true
-run = ["move-node-to-workspace G"]
-
-[[on-window-detected]]
-if.workspace = "G"
-run = ["layout floating"]
-### ###
-
-### VMs ###
-[[on-window-detected]]
-if.app-id = 'com.utmapp.UTM'
-check-further-callbacks = true
-run = "move-node-to-workspace R"
-
-[[on-window-detected]]
-if.app-id = 'com.utmapp.UTM'
-run = "layout floating"
-### ###
-
-### Books ###
-[[on-window-detected]]
-if.app-id = 'com.apple.iBooksX'
-check-further-callbacks = true
-run = "move-node-to-workspace 1"
-
-[[on-window-detected]]
-if.app-id = 'com.apple.iBooksX'
-run = ["layout floating", "fullscreen"]
-### ###
-
-### DBs ###
-[[on-window-detected]]
-if.app-id = 'org.RedisLabs.RedisInsight-V2'
-check-further-callbacks = true
-run = "move-node-to-workspace 9"
-
-[[on-window-detected]]
-if.app-id = 'org.jkiss.dbeaver.core.product'
-check-further-callbacks = true
-run = "move-node-to-workspace 9"
-
-[[on-window-detected]]
-if.workspace = "9"
-run = "layout h_accordion"
-### ###
-
-### APIs Tools ###
-[[on-window-detected]]
-if.app-id = 'com.postmanlabs.mac'
-check-further-callbacks = true
-run = "move-node-to-workspace 6"
-
-[[on-window-detected]]
-if.app-id = 'com.usebruno.app'
-check-further-callbacks = true
-run = "move-node-to-workspace 6"
-
-[[on-window-detected]]
-if.workspace = "6"
-run = "layout h_accordion"
-### ###

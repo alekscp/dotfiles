@@ -95,7 +95,6 @@ vim.pack.add({
   { src = gh("catppuccin/nvim"), name = "catppuccin" },
   gh("nvim-lua/plenary.nvim"),
   gh("nvim-tree/nvim-web-devicons"),
-  gh("github/copilot.vim"),
   gh("lewis6991/gitsigns.nvim"),
   gh("lukas-reineke/indent-blankline.nvim"),
   gh("williamboman/mason.nvim"),

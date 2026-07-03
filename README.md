@@ -16,4 +16,18 @@ This is a collection of my dotfiles.
 * [ack](https://beyondgrep.com/install/)
 * Increse key repeat manually [For Mac](https://ksearch.wordpress.com/2017/06/20/increase-the-key-repeat-rate-in-os-x-sierra/)
 
+## Deploy
+
+Push nvim config to a remote server (e.g. `ethpower`):
+
+```bash
+rsync -avz nvim/.config/nvim/ ethpower:~/.config/nvim/
+```
+
+Preview changes first:
+
+```bash
+rsync -avz --dry-run nvim/.config/nvim/ ethpower:~/.config/nvim/
+```
+
 ## References
