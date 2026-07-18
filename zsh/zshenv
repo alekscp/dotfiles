@@ -24,7 +24,8 @@ for dir in \
   "$HOME/.avm/bin" \
   "/opt/homebrew/opt/gnu-tar/libexec/gnubin" \
   "/usr/local/opt/gnu-tar/libexec/gnubin" \
-  "$HOME/.local/bin"
+  "$HOME/.local/bin" \
+  "/opt/homebrew/opt/rsync/bin",
 do
   if [ -n "$dir" ] && [ -d "$dir" ]; then
     path_prefixes+=("$dir")
@@ -52,3 +53,4 @@ export GPG_TTY=$(tty)
 
 # Google Cloud SDK
 export CLOUDSDK_PYTHON="/Users/aclapinpepin/.local/share/uv/python/cpython-3.12.9-macos-aarch64-none/bin/python3.12"
+
