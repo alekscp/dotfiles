@@ -48,6 +48,7 @@ on-focus-changed = ['move-mouse window-lazy-center']
 on-window-detected = [
     { if = 'test %{app-bundle-id} = com.mitchellh.ghostty', run = 'move-node-to-workspace T' },
     { if = 'test %{app-bundle-id} = com.openai.chat', run = 'move-node-to-workspace Z' },
+    { if = 'test %{app-bundle-id} = com.openai.codex', run = 'move-node-to-workspace Z' },
     { if = 'test %{app-bundle-id} = com.spotify.client', run = 'move-node-to-workspace M' },
     { if = 'test %{app-bundle-id} = com.operasoftware.Opera', run = 'move-node-to-workspace V' },
     { if = 'test %{app-bundle-id} = notion.id', run = 'move-node-to-workspace N' },
