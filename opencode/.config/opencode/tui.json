@@ -2,6 +2,6 @@
   "$schema": "https://opencode.ai/tui.json",
   "keybinds": {
     "input_submit": "return",
-    "input_newline": "shift+return"
+    "input_newline": "shift+return,alt+return"
   }
 }

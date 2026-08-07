@@ -1,5 +1,5 @@
-model = "gpt-5.6-terra"
-model_reasoning_effort = "medium"
+model = "gpt-5.6-sol"
+model_reasoning_effort = "low"
 personality = "pragmatic"
 # service_tier = "fast"
 model_context_window= 1000000
@@ -72,6 +72,9 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Volumes/micro/ROMs"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/code/folk/folk.software"]
 trust_level = "trusted"
 
 [tui.keymap.editor]
