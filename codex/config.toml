@@ -1,4 +1,4 @@
-model = "gpt-5.6-sol"
+model = "gpt-6-astra"
 model_reasoning_effort = "low"
 personality = "pragmatic"
 # service_tier = "fast"
@@ -7,6 +7,7 @@ model_auto_compact_token_limit = 900000
 suppress_unstable_features_warning = true
 
 notify = ["/Users/aclapinpepin/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
+service_tier = "default"
 
 [projects."/Users/aclapinpepin/code/octav/octav-metal"]
 trust_level = "trusted"
@@ -77,22 +78,66 @@ trust_level = "trusted"
 [projects."/Users/aclapinpepin/code/folk/folk.software"]
 trust_level = "trusted"
 
+[projects."/Users/aclapinpepin/Documents"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/code/enterprise"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/Documents/Codex/2026-08-24/hey"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/Documents/Codex/2026-08-24/i-ha"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/.codex/.chatgpt-projects/g-p-684d60653b008191aa889243aa49170b"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/.codex/.chatgpt-projects/g-p-6a78575dc20c81918d4ac9983dde8a31"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/Documents/Codex/2026-08-25/https-hermes-agent-nousresearch-com-docs"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/.codex/.chatgpt-projects/g-p-67dbdfb717948191a3f694aabe02da1f"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/Documents/Codex/2026-08-27/https-github-com-anomalyco-hex-https"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/Documents/Codex/2026-09-17/https-www-renthub-in-th-en"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/Documents/Codex/2026-09-17/what"]
+trust_level = "trusted"
+
+[projects."/Users/aclapinpepin/Documents/Codex/2026-09-18/handshake-ai-licensing-audit-engagement-hi"]
+trust_level = "trusted"
+
+[tui]
+screen_reader_detection_done = true
+
 [tui.keymap.editor]
 insert_newline = ["shift-enter", "alt-enter"]
 
 [tui.model_availability_nux]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 3
+gpt-6-astra = 4
 
 [marketplaces.openai-bundled]
-last_updated = "2026-07-18T11:25:49Z"
 source_type = "local"
 source = "/Users/aclapinpepin/.codex/.tmp/bundled-marketplaces/openai-bundled"
 
 [marketplaces.openai-primary-runtime]
-last_updated = "2026-07-18T11:24:36Z"
 source_type = "local"
 source = "/Users/aclapinpepin/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
+
+[marketplaces.compound-engineering-plugin]
+last_updated = "2026-08-24T07:28:12Z"
+last_revision = "871996c4e35512e3d33cdc9c2532395f7bf10831"
+source_type = "git"
+source = "https://github.com/EveryInc/compound-engineering-plugin.git"
 
 [plugins."visualize@openai-bundled"]
 enabled = true
@@ -118,7 +163,19 @@ enabled = true
 [plugins."template-creator@openai-primary-runtime"]
 enabled = true
 
+[plugins."compound-engineering@compound-engineering-plugin"]
+enabled = true
+
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
 [plugins."browser@openai-bundled"]
+enabled = true
+
+[plugins."unified-computer-use@openai-bundled"]
+enabled = true
+
+[plugins."computer-use@openai-bundled"]
 enabled = true
 
 [features]
@@ -133,16 +190,18 @@ startup_timeout_sec = 120
 NODE_REPL_NATIVE_PIPE_CONNECT_TIMEOUT_MS = "1000"
 NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
 NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
-NODE_REPL_TRUSTED_CODE_PATHS = "/Users/aclapinpepin/.codex"
+NODE_REPL_TRUSTED_CODE_PATHS = "/Users/aclapinpepin/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
 CODEX_HOME = "/Users/aclapinpepin/.codex"
-NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "461c4ba94b821ec805da79c8e8138fe510b1b3358609fc93da47387a2cf3fbf3,6d25aa7656feac858f3a3bdaea5bcbab0dbfd426c9de8e6931ce90c399ee8e4f"
 BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
-NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = "Control the in-app browser in conjunction with the Browser Plugin."
-NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = "Control the Chrome browser in conjunction with the Chrome Plugin. Prefer this method of controlling Chrome over alternatives (such as Computer Use) unless the user explicitly mentions an alternative."
-NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = "Control desktop apps on macOS through Computer Use."
+BROWSER_USE_TINYSKY_ENABLED = "1"
+NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
+NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.715.31925"
-CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex"
+BROWSER_USE_CODEX_APP_VERSION = "26.924.20706"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/aclapinpepin/.codex/plugins/cache/openai-bundled/browser/26.924.20706/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+SKY_CUA_SERVICE_PATH = "/Users/aclapinpepin/.codex/computer-use/Codex Computer Use.app"
+CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 
 [mcp_servers.computer-use]
 command = "./Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient"
@@ -151,11 +210,15 @@ cwd = "."
 enabled = false
 
 [shell_environment_policy.set]
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
 NODE_REPL_TRUSTED_BROWSER_CLIENT_SHA256S = "461c4ba94b821ec805da79c8e8138fe510b1b3358609fc93da47387a2cf3fbf3,6d25aa7656feac858f3a3bdaea5bcbab0dbfd426c9de8e6931ce90c399ee8e4f"
-NODE_REPL_TRUSTED_CODE_PATHS = "/Users/aclapinpepin/.codex"
 
 [desktop]
-conversationDetailMode = "STEPS_COMMANDS"
+conversationDetailMode = "STEPS_PROSE"
 ambient-suggestions-enabled = true
 followUpQueueMode = "queue"
+dock-icon-preference = "app-default"
+mac-menu-bar-enabled = false
+avatar-overlay-mascot-width-px = 80
+
+[desktop.open-in-target-preferences]
+global = "vscode"
