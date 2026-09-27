@@ -65,6 +65,7 @@ on-window-detected = [
     { if = 'test %{app-bundle-id} = com.hnc.Discord', check-further-callbacks = true, run = 'move-node-to-workspace S' },
     { if = 'test %{app-bundle-id} = ru.keepcoder.Telegram', check-further-callbacks = true, run = 'move-node-to-workspace S' },
     { if = 'test %{app-bundle-id} = net.whatsapp.WhatsApp', check-further-callbacks = true, run = 'move-node-to-workspace S' },
+    { if = 'test %{app-bundle-id} = jp.naver.line.mac', check-further-callbacks = true, run = 'move-node-to-workspace S' },
     { if = 'test %{app-bundle-id} = com.apple.Safari.WebApp.11F5D01A-0E0E-4A9A-A87F-B00A67B2D34D', check-further-callbacks = true, run = 'move-node-to-workspace S' },
     { if = 'test %{workspace} = S', run = 'layout h_accordion' },
     # Brave Browser
