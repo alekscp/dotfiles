@@ -1,9 +1,7 @@
-model = "gpt-6-astra"
-model_reasoning_effort = "low"
+model = "gpt-6-luna"
+model_reasoning_effort = "medium"
 personality = "pragmatic"
 # service_tier = "fast"
-model_context_window= 1000000
-model_auto_compact_token_limit = 900000
 suppress_unstable_features_warning = true
 
 notify = ["/Users/aclapinpepin/.codex/computer-use/Codex Computer Use.app/Contents/SharedSupport/SkyComputerUseClient.app/Contents/MacOS/SkyComputerUseClient", "turn-ended"]
@@ -25,7 +23,7 @@ trust_level = "trusted"
 trust_level = "trusted"
 
 [projects."/Users/aclapinpepin/code/dotfiles"]
-trust_level = "untrusted"
+trust_level = "trusted"
 
 [projects."/Users/aclapinpepin/code/hyperator"]
 trust_level = "trusted"
@@ -116,6 +114,7 @@ trust_level = "trusted"
 
 [tui]
 screen_reader_detection_done = true
+fullscreen_transcript = false
 
 [tui.keymap.editor]
 insert_newline = ["shift-enter", "alt-enter"]
@@ -124,6 +123,7 @@ insert_newline = ["shift-enter", "alt-enter"]
 "gpt-5.5" = 4
 "gpt-5.6-sol" = 3
 gpt-6-astra = 4
+"gpt-6.1-sol" = 4
 
 [marketplaces.openai-bundled]
 source_type = "local"
@@ -132,12 +132,6 @@ source = "/Users/aclapinpepin/.codex/.tmp/bundled-marketplaces/openai-bundled"
 [marketplaces.openai-primary-runtime]
 source_type = "local"
 source = "/Users/aclapinpepin/.cache/codex-runtimes/codex-primary-runtime/plugins/openai-primary-runtime"
-
-[marketplaces.compound-engineering-plugin]
-last_updated = "2026-08-24T07:28:12Z"
-last_revision = "871996c4e35512e3d33cdc9c2532395f7bf10831"
-source_type = "git"
-source = "https://github.com/EveryInc/compound-engineering-plugin.git"
 
 [plugins."visualize@openai-bundled"]
 enabled = true
@@ -163,9 +157,6 @@ enabled = true
 [plugins."template-creator@openai-primary-runtime"]
 enabled = true
 
-[plugins."compound-engineering@compound-engineering-plugin"]
-enabled = true
-
 [plugins."codex-app-tools@openai-bundled"]
 enabled = true
 
@@ -176,6 +167,9 @@ enabled = true
 enabled = true
 
 [plugins."computer-use@openai-bundled"]
+enabled = true
+
+[plugins."code-review@openai-bundled"]
 enabled = true
 
 [features]
@@ -192,14 +186,14 @@ NODE_REPL_NODE_MODULE_DIRS = "/Applications/ChatGPT.app/Contents/Resources/cua_n
 NODE_REPL_NODE_PATH = "/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node"
 NODE_REPL_TRUSTED_CODE_PATHS = "/Users/aclapinpepin/.codex:/Applications/ChatGPT.app/Contents/Resources/cua_node/lib/node_modules"
 CODEX_HOME = "/Users/aclapinpepin/.codex"
-BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab"
+BROWSER_USE_AVAILABLE_BACKENDS = "chrome,iab,mcpapps"
 BROWSER_USE_TINYSKY_ENABLED = "1"
 NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.924.20706"
-NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/aclapinpepin/.codex/plugins/cache/openai-bundled/browser/26.924.20706/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1007.30912"
+NODE_REPL_TRUSTED_SERVICES = '{"browser":"/Users/aclapinpepin/.codex/plugins/cache/openai-bundled/browser/26.1007.30912/scripts/browser-service.mjs","sky":"@oai/sky/service"}'
 SKY_CUA_SERVICE_PATH = "/Users/aclapinpepin/.codex/computer-use/Codex Computer Use.app"
 CODEX_CLI_PATH = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
 
