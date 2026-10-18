@@ -1,8 +1,8 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "provider": {
+  "providers": {
     "openai": {
-      "options": {
+      "settings": {
         "reasoningEffort": "medium",
         "reasoningSummary": "auto",
         "textVerbosity": "low",
@@ -12,9 +12,9 @@
       }
     },
     "opencode-go-folk": {
-      "npm": "@ai-sdk/openai-compatible",
+      "package": "aisdk:@ai-sdk/openai-compatible",
       "name": "OpenCode Go Folk",
-      "options": {
+      "settings": {
         "baseURL": "https://opencode.ai/zen/go/v1",
         "apiKey": "{env:OPENCODE_FOLK_ALEKS_OPENCODE_CODING_AGENT_KEY}"
       }
@@ -27,7 +27,7 @@
             "context": 32000,
             "output": 8192
           },
-          "modalities": {
+          "capabilities": {
             "input": [
               "text"
             ],
@@ -37,26 +37,27 @@
           }
         }
       },
-      "options": {
+      "settings": {
         "apiKey": "{env:OPENCODE_OPENROUTER_API_KEY}",
         "baseURL": "https://openrouter.ai/api/v1"
       }
     },
     "deepseek": {
       "models": {},
-      "options": {
+      "settings": {
         "baseURL": "https://api.deepseek.com",
         "apiKey": "{env:OPENCODE_DEEPSEEK_API_KEY}"
       }
     }
   },
-  "agent": {},
-  "plugin": ["compound-engineering@git+https://github.com/EveryInc/compound-engineering-plugin.git"],
+  "agents": {},
   "mcp": {
-    "cloudflare": { "type": "remote", "url": "https://mcp.cloudflare.com/mcp", "enabled": true },
-    "cloudflare-docs": { "type": "remote", "url": "https://docs.mcp.cloudflare.com/mcp", "enabled": true },
-    "cloudflare-bindings": { "type": "remote", "url": "https://bindings.mcp.cloudflare.com/mcp", "enabled": true },
-    "cloudflare-builds": { "type": "remote", "url": "https://builds.mcp.cloudflare.com/mcp", "enabled": true },
-    "cloudflare-observability": { "type": "remote", "url": "https://observability.mcp.cloudflare.com/mcp", "enabled": true }
+    "servers": {
+      "cloudflare": { "type": "remote", "url": "https://mcp.cloudflare.com/mcp", "disabled": false },
+      "cloudflare-docs": { "type": "remote", "url": "https://docs.mcp.cloudflare.com/mcp", "disabled": false },
+      "cloudflare-bindings": { "type": "remote", "url": "https://bindings.mcp.cloudflare.com/mcp", "disabled": false },
+      "cloudflare-builds": { "type": "remote", "url": "https://builds.mcp.cloudflare.com/mcp", "disabled": false },
+      "cloudflare-observability": { "type": "remote", "url": "https://observability.mcp.cloudflare.com/mcp", "disabled": false }
+    }
   }
 }
