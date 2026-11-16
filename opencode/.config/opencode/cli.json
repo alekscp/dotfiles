@@ -5,7 +5,12 @@
   },
   "keybinds": {
     "input.submit": "return",
-    "input.newline": "shift+return,alt+return"
+    "input.newline": "shift+return,alt+return",
+    "session.background": "<leader>z",
+    "input.move.left": [
+      "left",
+      "ctrl+b"
+    ]
   },
   "diffs": {
     "wrap": "word"
