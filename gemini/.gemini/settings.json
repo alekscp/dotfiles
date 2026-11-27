@@ -6,9 +6,6 @@
     "hideBanner": true,
     "theme": "Default"
   },
-  "model": {
-    "name": "gemini-3-pro-preview"
-  },
   "general": {
     "preferredEditor": "nvim",
     "previewFeatures": true
