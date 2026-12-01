@@ -1,5 +1,5 @@
-model = "gpt-6-luna"
-model_reasoning_effort = "medium"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "low"
 personality = "pragmatic"
 # service_tier = "fast"
 suppress_unstable_features_warning = true
