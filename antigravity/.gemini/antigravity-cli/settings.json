@@ -1,0 +1,23 @@
+{
+  "agentMode": "",
+  "colorScheme": "tokyo night",
+  "enableTerminalSandbox": true,
+  "model": "Orchestrator (Neon)",
+  "permissions": {
+    "allow": [
+      "command(git commit)",
+      "command(git fetch)",
+      "command(git pull)",
+      "command(git push)"
+    ],
+    "deny": [
+      "command(git push --force)",
+      "command(git push -f)",
+      "command(git reset --hard)"
+    ],
+    "ask": [
+      "command(regex:git push .+)"
+    ]
+  },
+  "toolPermission": "proceed-in-sandbox"
+}
