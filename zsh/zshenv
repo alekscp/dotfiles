@@ -16,7 +16,6 @@ for dir in \
   "$HOME/bin" \
   "$GOPATH/bin" \
   "$JAVA_HOME/bin" \
-  "$ES_HOME/bin" \
   "$HOME/.cargo/bin" \
   "/opt/homebrew/opt/llvm/bin" \
   "/usr/local/opt/llvm/bin" \
